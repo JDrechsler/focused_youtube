@@ -38,6 +38,14 @@
         @toggle="handleShortsToggle"
       />
 
+      <Toggle
+        v-if="extensionEnabled"
+        name="End screen"
+        class="focused-youtube-settings__toggle"
+        :toggled="endScreenEnabled"
+        @toggle="handleEndScreenToggle"
+      />
+
       <SegmentedControl
         v-if="extensionEnabled"
         name="Video display"
@@ -59,6 +67,7 @@ import {
   EXTENSION_ENABLED_KEY,
   SETTINGS_DESCRIPTION_KEY,
   SETTINGS_SHORTS_KEY,
+  SETTINGS_END_SCREEN_KEY,
   SETTINGS_VIDEO_DISPLAY_KEY,
   VIDEO_DISPLAY_DEFAULT,
   writeStorageData,
@@ -77,6 +86,7 @@ export default {
       infiniteScrollEnabled: false,
       videoDescriptionEnabled: false,
       shortsEnabled: false,
+      endScreenEnabled: false,
       videoDisplay: VIDEO_DISPLAY_DEFAULT,
       videoDisplayOptions: [
         { label: "Video", value: "video" },
@@ -92,6 +102,7 @@ export default {
       SETTINGS_COMMENTS_KEY,
       INFINITE_SCROLL_KEY,
       SETTINGS_SHORTS_KEY,
+      SETTINGS_END_SCREEN_KEY,
       SETTINGS_VIDEO_DISPLAY_KEY
     ], (keys) => {
       this.extensionEnabled = keys[EXTENSION_ENABLED_KEY] !== undefined ?
@@ -108,6 +119,9 @@ export default {
 
       this.shortsEnabled = keys[SETTINGS_SHORTS_KEY] !== undefined ?
         keys[SETTINGS_SHORTS_KEY] : true
+
+      this.endScreenEnabled = keys[SETTINGS_END_SCREEN_KEY] !== undefined ?
+        keys[SETTINGS_END_SCREEN_KEY] : false
 
       this.videoDisplay = keys[SETTINGS_VIDEO_DISPLAY_KEY] !== undefined ?
         keys[SETTINGS_VIDEO_DISPLAY_KEY] : VIDEO_DISPLAY_DEFAULT
@@ -142,6 +156,11 @@ export default {
     handleShortsToggle(val) {
       writeStorageData(SETTINGS_SHORTS_KEY, val, () => {
         this.shortsEnabled = val
+      })
+    },
+    handleEndScreenToggle(val) {
+      writeStorageData(SETTINGS_END_SCREEN_KEY, val, () => {
+        this.endScreenEnabled = val
       })
     },
     handleVideoDisplaySelect(val) {

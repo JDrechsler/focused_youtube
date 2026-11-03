@@ -4,6 +4,7 @@ import {
   INFINITE_SCROLL_KEY,
   SETTINGS_DESCRIPTION_KEY,
   SETTINGS_SHORTS_KEY,
+  SETTINGS_END_SCREEN_KEY,
   SETTINGS_VIDEO_DISPLAY_KEY,
   VIDEO_DISPLAY_DEFAULT,
   readStorageKeys,
@@ -95,6 +96,16 @@ browserAPI.storage.onChanged.addListener((changes) => {
         $body.classList.add("fy-watch-page--description-visible")
       } else {
         $body.classList.remove("fy-watch-page--description-visible")
+      }
+    }
+
+    if(key === SETTINGS_END_SCREEN_KEY) {
+      const $body = document.querySelector("body")
+
+      if(newValue) {
+        $body.classList.add("fy-watch-page--end-screen-visible")
+      } else {
+        $body.classList.remove("fy-watch-page--end-screen-visible")
       }
     }
 

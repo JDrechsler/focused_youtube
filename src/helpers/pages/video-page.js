@@ -1,6 +1,7 @@
 import {
   SETTINGS_COMMENTS_KEY,
   SETTINGS_DESCRIPTION_KEY,
+  SETTINGS_END_SCREEN_KEY,
   SETTINGS_VIDEO_DISPLAY_KEY,
   VIDEO_DISPLAY_DEFAULT,
   readStorageKeys
@@ -14,6 +15,7 @@ export const initVideoPage = () => {
   readStorageKeys([
     SETTINGS_COMMENTS_KEY,
     SETTINGS_DESCRIPTION_KEY,
+    SETTINGS_END_SCREEN_KEY,
     SETTINGS_VIDEO_DISPLAY_KEY
   ], (config) => {
     const $body = document.querySelector("body")
@@ -28,6 +30,12 @@ export const initVideoPage = () => {
       $body.classList.add("fy-watch-page--description-visible")
     } else {
       $body.classList.remove("fy-watch-page--description-visible")
+    }
+
+    if(config[SETTINGS_END_SCREEN_KEY]) {
+      $body.classList.add("fy-watch-page--end-screen-visible")
+    } else {
+      $body.classList.remove("fy-watch-page--end-screen-visible")
     }
 
     applyVideoDisplayMode(config[SETTINGS_VIDEO_DISPLAY_KEY] || VIDEO_DISPLAY_DEFAULT)
